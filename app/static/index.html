@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BolKhata — Voice-First Digital Ledger for Bharat</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --primary: #14532d;
+      --primary-light: #dcfce7;
+      --accent: #ea580c;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --udhar: #b91c1c;
+      --udhar-bg: #fee2e2;
+      --jama: #15803d;
+      --jama-bg: #dcfce7;
+      --cash: #0369a1;
+      --cash-bg: #e0f2fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .status-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .container {
+      max-width: 980px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 820px) {
+      .container { grid-template-columns: 1.05fr 0.95fr; }
+      .full-width { grid-column: 1 / -1; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+    }
+    .stat span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .stat strong { font-size: 1.25rem; display: block; margin-top: 2px; }
+    .mic-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 14px 10px;
+      background: #f0fdf4;
+      border: 1px dashed #86efac;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .mic-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.65rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
+      transition: transform 0.15s ease;
+    }
+    .mic-btn:hover { transform: scale(1.04); }
+    .mic-btn.listening {
+      background: #dc2626;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(220,38,38,0); }
+      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    }
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .chip:hover { border-color: var(--primary); background: var(--primary-light); }
+    .input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    button.btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e4e4e7; color: #18181b; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    label { font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 3px; }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-UDHAR { background: var(--udhar-bg); color: var(--udhar); }
+    .badge-JAMA { background: var(--jama-bg); color: var(--jama); }
+    .badge-CASH { background: var(--cash-bg); color: var(--cash); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .toast {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>BolKhata (बोलखाता)</h1>
+      <p>Voice-First Khata & Udhar Ledger for Indian Micro-Merchants</p>
+    </div>
+    <div class="status-pill" id="keyStatusBadge">Checking engine status...</div>
+  </header>
+
+  <main class="container">
+    <section class="card full-width">
+      <div class="summary-grid">
+        <div class="stat">
+          <span>Total Udhar Given (बकाया)</span>
+          <strong style="color: var(--udhar);" id="statUdhar">₹0</strong>
+        </div>
+        <div class="stat">
+          <span>Total Jama Received (जमा)</span>
+          <strong style="color: var(--jama);" id="statJama">₹0</strong>
+        </div>
+        <div class="stat">
+          <span>Cash Sales (नकद बिक्री)</span>
+          <strong style="color: var(--cash);" id="statCash">₹0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Speak Your Entry (बोलकर लिखें)</h2>
+      <div class="mic-zone">
+        <button class="mic-btn" id="micBtn" title="Tap to speak">🎙️</button>
+        <p id="micHelper" style="margin: 8px 0 2px; font-weight: 600; font-size: 0.92rem;">
+          Tap mic & speak in Hindi, Hinglish, or English
+        </p>
+        <small style="color: var(--muted);">Or tap a sample voice phrase below to test instantly:</small>
+        <div class="samples">
+          <button class="chip" onclick="runSample('Ramesh bhaiya ko 450 rupaye udhar atta aur tel, kal denge')">"Ramesh bhaiya ko 450 udhar..."</button>
+          <button class="chip" onclick="runSample('Sunita Devi ne 500 rupaye jama kar diye')">"Sunita Devi ne 500 jama..."</button>
+          <button class="chip" onclick="runSample('250 rupaye cash bikri chawal aur dal')">"250 cash bikri..."</button>
+        </div>
+      </div>
+
+      <label for="transcriptInput">Recognized Voice Transcript</label>
+      <div class="input-row">
+        <input id="transcriptInput" type="text" placeholder="e.g., Mohan Sharma ko 600 rupaye udhar, parso denge" />
+        <button class="btn btn-secondary" onclick="parseTranscript()">Parse</button>
+      </div>
+
+      <h2 style="margin-top: 14px;">2. Verify & Save to Khata</h2>
+      <div class="form-grid">
+        <div>
+          <label>Customer Name</label>
+          <input id="custName" type="text" placeholder="Customer name" />
+        </div>
+        <div>
+          <label>Entry Type</label>
+          <select id="txType">
+            <option value="UDHAR">UDHAR (Credit Given)</option>
+            <option value="JAMA">JAMA (Payment Received)</option>
+            <option value="CASH">CASH (Cash Sale)</option>
+          </select>
+        </div>
+        <div>
+          <label>Amount (₹)</label>
+          <input id="txAmount" type="number" min="1" step="1" placeholder="450" />
+        </div>
+        <div>
+          <label>Due Date (Optional)</label>
+          <input id="txDue" type="date" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label>Items / Notes</label>
+          <input id="txNote" type="text" placeholder="e.g., Atta, dal, chai patti" />
+        </div>
+      </div>
+      <div style="margin-top: 12px; display: flex; gap: 8px; align-items: center;">
+        <button class="btn btn-primary" onclick="saveTransaction()">Save Entry to Ledger</button>
+        <span class="toast" id="feedbackMsg"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Live Digital Khata</span>
+        <a href="/api/export/csv" class="btn btn-secondary" style="text-decoration:none; font-size:0.78rem;">Export CSV</a>
+      </h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Note / Due</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function loadStatus() {
+      const res = await fetch('/api/status');
+      const data = await res.json();
+      document.getElementById('keyStatusBadge').textContent = data.key_status_message;
+    }
+
+    async function loadLedger() {
+      const res = await fetch('/api/transactions');
+      const data = await res.json();
+      document.getElementById('statUdhar').textContent = '₹' + data.summary.total_udhar.toLocaleString('en-IN');
+      document.getElementById('statJama').textContent = '₹' + data.summary.total_jama.toLocaleString('en-IN');
+      document.getElementById('statCash').textContent = '₹' + data.summary.total_cash.toLocaleString('en-IN');
+
+      const tbody = document.getElementById('ledgerBody');
+      tbody.innerHTML = '';
+      data.transactions.forEach(tx => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${tx.customer_name}</strong><br><small style="color:#71717a">${tx.created_at.replace('T',' ')}</small></td>
+          <td><span class="badge badge-${tx.tx_type}">${tx.tx_type}</span></td>
+          <td><strong>₹${Number(tx.amount).toLocaleString('en-IN')}</strong></td>
+          <td>${tx.item_note || '-'}${tx.due_date ? '<br><small>Due: ' + tx.due_date + '</small>' : ''}</td>
+          <td><button onclick="deleteTx(${tx.id})" style="border:none;background:none;color:#a1a1aa;cursor:pointer;" title="Delete">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function parseTranscript() {
+      const transcript = document.getElementById('transcriptInput').value.trim();
+      if (!transcript) return;
+      const res = await fetch('/api/voice/parse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ transcript })
+      });
+      const parsed = await res.json();
+      document.getElementById('custName').value = parsed.customer_name;
+      document.getElementById('txType').value = parsed.tx_type;
+      document.getElementById('txAmount').value = parsed.amount || '';
+      document.getElementById('txNote').value = parsed.item_note || '';
+      document.getElementById('txDue').value = parsed.due_date || '';
+      document.getElementById('feedbackMsg').textContent = parsed.spoken_confirmation;
+
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(parsed.spoken_confirmation);
+        utter.lang = 'hi-IN';
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function runSample(phrase) {
+      document.getElementById('transcriptInput').value = phrase;
+      parseTranscript();
+    }
+
+    async function saveTransaction() {
+      const customer_name = document.getElementById('custName').value.trim();
+      const tx_type = document.getElementById('txType').value;
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      const item_note = document.getElementById('txNote').value.trim();
+      const due_date = document.getElementById('txDue').value;
+      const raw_utterance = document.getElementById('transcriptInput').value.trim();
+
+      if (!customer_name || !amount || amount <= 0) {
+        document.getElementById('feedbackMsg').textContent = 'Please enter a valid customer name and amount.';
+        return;
+      }
+
+      const res = await fetch('/api/transactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customer_name, tx_type, amount, item_note, due_date, raw_utterance })
+      });
+      if (res.ok) {
+        document.getElementById('feedbackMsg').textContent = 'Saved to Khata!';
+        document.getElementById('transcriptInput').value = '';
+        document.getElementById('custName').value = '';
+        document.getElementById('txAmount').value = '';
+        document.getElementById('txNote').value = '';
+        document.getElementById('txDue').value = '';
+        loadLedger();
+      }
+    }
+
+    async function deleteTx(id) {
+      await fetch('/api/transactions/' + id, { method: 'DELETE' });
+      loadLedger();
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const micBtn = document.getElementById('micBtn');
+    const micHelper = document.getElementById('micHelper');
+
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'hi-IN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      micBtn.addEventListener('click', () => {
+        recognition.start();
+        micBtn.classList.add('listening');
+        micHelper.textContent = 'Listening... Speak your khata entry now';
+      });
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        document.getElementById('transcriptInput').value = spoken;
+        micHelper.textContent = 'Heard: "' + spoken + '"';
+        parseTranscript();
+      };
+
+      recognition.onerror = () => {
+        micBtn.classList.remove('listening');
+        micHelper.textContent = 'Mic unavailable — type or tap a sample phrase below';
+      };
+
+      recognition.onend = () => {
+        micBtn.classList.remove('listening');
+      };
+    } else {
+      micHelper.textContent = 'Browser mic not supported — type or tap a sample phrase below';
+    }
+
+    loadStatus();
+    loadLedger();
+  </script>
+</body>
+</html>

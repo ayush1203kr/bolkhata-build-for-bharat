@@ -1,0 +1,15 @@
+services:
+  bolkhata:
+    build: .
+    container_name: bolkhata-prototype
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_PATH=/app/data/bolkhata.db
+    volumes:
+      - bolkhata_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bolkhata_data:
